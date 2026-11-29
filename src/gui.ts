@@ -2601,7 +2601,7 @@ export class TelegramSettingTab extends PluginSettingTab {
                 name: t.SETTING_HEADER,
                 desc: t.SETTING_DESCRIPTION,
                 aliases: [
-                    t.SECTION_GENERAL, t.SECTION_PRESETS, t.SETTING_PRESETS_INTRO_TITLE,
+                    t.SECTION_PRESETS, t.SETTING_PRESETS_INTRO_TITLE,
                     t.SETTING_SAVE_POST_LINKS_NAME, t.SETTING_MD_EMBEDS_AS_COMMENTS_NAME,
                     t.SETTING_ALWAYS_SILENT_NAME,
                     t.SETTING_CREATE_PRESET_BTN, t.USER_GUIDE_TITLE,
@@ -2827,10 +2827,6 @@ export class TelegramSettingTab extends PluginSettingTab {
             this.renderChangelogNotice(containerEl, currentVersion);
         }
 
-
-      // ── General ──
-      new Setting(containerEl).setHeading().setName(t.SECTION_GENERAL);
-
         const accounts = this.plugin.settings.accounts;
         const authStatusEl = containerEl.createDiv({ cls: "telegram-auth-status" });
         const authActionsEl = authStatusEl.createDiv({ cls: "telegram-auth-actions" });
@@ -3028,7 +3024,7 @@ export class TelegramSettingTab extends PluginSettingTab {
         }
 
         // ── Presets ──
-        new Setting(containerEl).setHeading().setName(t.SECTION_PRESETS);
+        new Setting(containerEl).setHeading().setName(t.SECTION_PRESETS).setClass("telegram-presets-heading");
 
         // The preset creation card: a title and a pointer to the guide, the four publishing
         // methods side by side to choose from, the create button, and the links a new preset

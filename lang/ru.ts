@@ -6,7 +6,6 @@ export default {
     CHANGELOG_SEE_WHATS_NEW: "Что нового",
     CHANGELOG_DISMISS: "Скрыть",
     CHANGELOG_DISMISS_TOOLTIP: "Скрыть до следующего обновления",
-    SECTION_GENERAL: "Основные",
     AUTH_NOT_CONNECTED: "Нет авторизованных Telegram-аккаунтов",
     AUTH_LOGOUT_BTN: "Выйти",
     AUTH_ADD_BOT_TOKEN_BTN: "Добавить бота",

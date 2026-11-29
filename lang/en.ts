@@ -6,7 +6,6 @@ export default {
     CHANGELOG_SEE_WHATS_NEW: "See what's new",
     CHANGELOG_DISMISS: "Dismiss",
     CHANGELOG_DISMISS_TOOLTIP: "Dismiss until the next update",
-    SECTION_GENERAL: "General",
     AUTH_NOT_CONNECTED: "No authorized Telegram accounts",
     AUTH_LOGOUT_BTN: "Log out",
     AUTH_ADD_BOT_TOKEN_BTN: "Add a bot",

@@ -5,6 +5,7 @@
 ### Improvements and bug fixes
 
 * Publishing a note as a reply to a message or post is now set up in the settings panel of the preview pane (in the advanced publishing menu).
+* Removed the "General" heading from the plugin settings.
 * The mtcute library was updated to 0.32.8.
 
 

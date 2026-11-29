@@ -169,6 +169,12 @@
     flex: 0 1 max-content;
 }
 
+/* Obsidian spaces a heading from the rows above it only when a `.setting-item` precedes it
+   (`.setting-item ~ .setting-item-heading`); here only cards do, so the same gap is set here. */
+.telegram-settings-root .telegram-presets-heading {
+    margin-top: var(--size-4-6);
+}
+
 /* Shared card for the general options, as in the sibling Tags Color Files plugin: the
    card draws the outline and the background, its rows only the dividers between them.
    The row rule ties with the reset above at 0,3,0, so it MUST stay below it. */
