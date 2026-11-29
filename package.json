@@ -32,9 +32,9 @@
   },
   "dependencies": {
     "@fuman/net": "^0.0.23",
-    "@mtcute/html-parser": "^0.32.6",
-    "@mtcute/wasm": "^0.32.6",
-    "@mtcute/web": "^0.32.6",
+    "@mtcute/html-parser": "^0.32.8",
+    "@mtcute/wasm": "^0.32.8",
+    "@mtcute/web": "^0.32.8",
     "@types/qrcode": "^1.5.6",
     "assert": "^2.1.0",
     "buffer": "^6.0.3",
