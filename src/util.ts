@@ -56,3 +56,10 @@ export function formatFileSize(bytes: number, units: readonly [string, string, s
     const number = new Intl.NumberFormat(locale, { maximumFractionDigits: unit === 0 ? 0 : 1 }).format(value);
     return `${number} ${units[unit]}`;
 }
+
+// Whether an event target is a DOM node, from any window. `instanceof Node` is false for the
+// nodes of a popout window, which has its own `Node`, and not every target is a node at all: a
+// window `resize` reports the window itself, and Node.contains() throws on anything else.
+export function isNode(target: EventTarget | null): target is Node {
+    return target !== null && "nodeType" in target;
+}

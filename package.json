@@ -23,12 +23,12 @@
     "@codemirror/view": "6.43.13",
     "esbuild": "^0.28.1",
     "eslint": "^9.39.4",
-    "eslint-plugin-obsidianmd": "^0.4.1",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "^1.14.4",
     "stylelint": "^17.15.0",
     "stylelint-config-obsidianmd": "^0.1.0",
     "typescript": "^5.4.5",
-    "typescript-eslint": "^8.60.1"
+    "typescript-eslint": "^8.74.0"
   },
   "dependencies": {
     "@fuman/net": "^0.0.23",
@@ -49,6 +49,7 @@
     "vm-browserify": "^1.1.2"
   },
   "overrides": {
-    "moment": "2.31.0"
+    "moment": "2.31.0",
+    "eslint-plugin-n": "^17.24.0"
   }
 }

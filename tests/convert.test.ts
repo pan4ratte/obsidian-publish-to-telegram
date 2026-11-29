@@ -47,6 +47,20 @@ test('Italic', () => {
   expect(mdToTelegramHtml(markdown)).toBe(expected);
 });
 
+test('Italic with underscores', () => {
+  expect(mdToTelegramHtml('_italic text_')).toBe('<i>italic text</i>');
+  expect(mdToTelegramHtml('a _b_ c')).toBe('a <i>b</i> c');
+  expect(mdToTelegramHtml('_a_ _b_')).toBe('<i>a</i> <i>b</i>');
+  expect(mdToTelegramHtml('_a__b_')).toBe('<i>a</i><i>b</i>');
+});
+
+test('Underscores inside words stay as they are', () => {
+  expect(mdToTelegramHtml('snake_case_name')).toBe('snake_case_name');
+  expect(mdToTelegramHtml('имя_файла_тут')).toBe('имя_файла_тут');
+  // A candidate ruled out by the character before it doesn't hide a later one.
+  expect(mdToTelegramHtml('a_b _c_')).toBe('a_b <i>c</i>');
+});
+
 test('Bold+Italic', () => {
   const markdown = '***bold+italic***';
   const expected = `<i><b>bold+italic</b></i>`;

@@ -13,6 +13,7 @@ import { t } from "../lang/helpers";
 import { emojiSections, searchEmoji, searchCustomEmoji, parseCustomEmojiRef, customEmojiRef } from "./emoji-search";
 import { CustomEmojiThumbnails, type CustomEmojiPreview } from "./custom-emoji";
 import { CustomEmojiSet } from "./types";
+import { isNode } from "./util";
 
 // One tile in the grid: what gets written into the note, the glyph shown while no preview
 // is available, and — for custom emoji — the document id its preview is fetched by.
@@ -192,10 +193,8 @@ export class EmojiPicker {
             if (event.target !== this.searchEl) event.preventDefault();
         });
 
-        // Not every event target is a Node — a window `resize` reports the window itself,
-        // and Node.contains() throws on anything that isn't a Node.
         const insidePanel = (target: EventTarget | null): boolean =>
-            target instanceof Node && this.panelEl.contains(target);
+            isNode(target) && this.panelEl.contains(target);
 
         const onPointerDown = (event: MouseEvent) => {
             if (!insidePanel(event.target)) this.close();

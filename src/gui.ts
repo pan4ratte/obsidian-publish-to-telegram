@@ -12,7 +12,7 @@ import { parseSplitPosts, linksMatch, parseChatTargetInput, parseReplyLink, type
 import { stripComments, richKindForExt } from "./markdown";
 import { getBotInfo } from "./telegram-bot";
 import { moveSegmentIndicator, watchSegments, watchStageHeight, PANEL_EXIT_MS } from "./segmented-bar";
-import { errMessage, retry, withTimeout, formatFileSize } from "./util";
+import { errMessage, retry, withTimeout, formatFileSize, isNode } from "./util";
 
 // How long to wait on each network step of revoking a superseded session (connect,
 // then log out) before giving up and completing the login regardless.
@@ -113,9 +113,9 @@ function enableLongPressTooltip(el: HTMLElement): void {
 // at either edge of a row still shows its tooltip in full. The caller removes it.
 function placeTouchTooltip(el: HTMLElement, text: string): HTMLElement {
     const rect = el.getBoundingClientRect();
-    const tooltipEl = document.body.createDiv({ cls: "telegram-touch-tooltip", text });
+    const tooltipEl = el.doc.body.createDiv({ cls: "telegram-touch-tooltip", text });
     const centered = rect.left + rect.width / 2 - tooltipEl.offsetWidth / 2;
-    const left = Math.min(Math.max(centered, 8), window.innerWidth - tooltipEl.offsetWidth - 8);
+    const left = Math.min(Math.max(centered, 8), el.win.innerWidth - tooltipEl.offsetWidth - 8);
     tooltipEl.style.left = `${Math.max(left, 8)}px`;
     tooltipEl.style.top = `${Math.max(rect.top - tooltipEl.offsetHeight - 8, 8)}px`;
     return tooltipEl;
@@ -132,11 +132,11 @@ function enableTapTooltip(el: HTMLElement, text: string): void {
     const close = () => {
         tooltipEl?.remove();
         tooltipEl = null;
-        document.removeEventListener("pointerdown", onPointerDown, true);
+        el.doc.removeEventListener("pointerdown", onPointerDown, true);
     };
     // A tap on the element itself is left to the click below, which closes it.
     const onPointerDown = (evt: PointerEvent) => {
-        if (!(evt.target instanceof Node) || !el.contains(evt.target)) close();
+        if (!isNode(evt.target) || !el.contains(evt.target)) close();
     };
 
     el.addEventListener("click", () => {
@@ -149,7 +149,7 @@ function enableTapTooltip(el: HTMLElement, text: string): void {
             return;
         }
         tooltipEl = placeTouchTooltip(el, text);
-        document.addEventListener("pointerdown", onPointerDown, true);
+        el.doc.addEventListener("pointerdown", onPointerDown, true);
     });
 }
 
@@ -597,12 +597,12 @@ function openReplyField(app: App, anchorEl: HTMLElement, value: string, onSave: 
         const left = Math.max(bounds.left + margin, Math.min(centred, bounds.right - width - margin));
         panelEl.setCssStyles({ top: `${rect.bottom + 6}px`, left: `${left}px` });
     };
-    const insidePanel = (target: EventTarget | null) => target instanceof Node && panelEl.contains(target);
+    const insidePanel = (target: EventTarget | null) => isNode(target) && panelEl.contains(target);
     const onPointerDown = (e: PointerEvent) => {
         if (insidePanel(e.target)) return;
         // Pressing the button again closes the field: the click that follows would only open
         // it anew, so that one click is swallowed.
-        if (e.target instanceof Node && anchorEl.contains(e.target)) {
+        if (isNode(e.target) && anchorEl.contains(e.target)) {
             const swallow = (ev: MouseEvent) => { ev.stopImmediatePropagation(); };
             anchorEl.addEventListener("click", swallow, { capture: true, once: true });
             window.setTimeout(() => anchorEl.removeEventListener("click", swallow, { capture: true }), 1000);
@@ -1807,7 +1807,7 @@ export class MultiPresetModal extends Modal {
             previewContentEl.querySelectorAll<HTMLElement>(".internal-embed, .telegram-file, img, video, audio").forEach(el => {
                 if (linkCardEl.contains(el) || mediaEl.contains(el)) return;
                 if (el.parentElement?.closest(".internal-embed")) return;
-                const anchor = document.createComment("tg-media");
+                const anchor = el.doc.createComment("tg-media");
                 el.before(anchor);
                 mediaNodes.push({ el, anchor });
             });
@@ -3586,7 +3586,7 @@ export class TelegramSettingTab extends PluginSettingTab {
         };
 
         form.addEventListener("keydown", (e: KeyboardEvent) => {
-            if (e.key === "Enter" && e.target instanceof HTMLInputElement) { e.preventDefault(); void save(); }
+            if (e.key === "Enter" && isNode(e.target) && e.target.instanceOf(HTMLInputElement)) { e.preventDefault(); void save(); }
         });
         submitEl.textContent = t.PROXY_SAVE_BTN;
         submitEl.addClass("telegram-proxy-save-submit");

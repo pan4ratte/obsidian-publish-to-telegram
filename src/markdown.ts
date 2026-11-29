@@ -506,6 +506,26 @@ function escapeRichHashtags(text: string): string {
 
 // Converts Obsidian markdown directly to Telegram-compatible HTML
 // for GramJS HTMLParser (supports: b, i, u, s, code, pre, blockquote, a, spoiler)
+// `_italic_` (each line wrapped separately), unless the opening underscore follows a letter or a
+// backslash, so snake_case words stay as they are. Written without a lookbehind, which iOS only
+// supports from 16.4: a match the preceding character rules out is retried one position later,
+// which is exactly how the lookbehind behaved.
+function italicizeUnderscores(text: string): string {
+    const re = /_([^\s_][\s\S]*?)_(?![a-zA-Zа-яА-ЯёЁ])/g;
+    const blocker = /[\\a-zA-Zа-яА-ЯёЁ]/;
+    let out = '';
+    let last = 0;
+    for (let m = re.exec(text); m; m = re.exec(text)) {
+        if (blocker.test(text.charAt(m.index - 1))) {
+            re.lastIndex = m.index + 1;
+            continue;
+        }
+        out += text.slice(last, m.index) + (m[1] ?? '').split('\n').map(line => `<i>${line}</i>`).join('\n');
+        last = re.lastIndex;
+    }
+    return out + text.slice(last);
+}
+
 export function mdToTelegramHtml(body: string): string {
     const stripped = stripObsidianSyntax(body);
 
@@ -592,8 +612,7 @@ export function mdToTelegramHtml(body: string): string {
     // Italic *text* or _text_  (multiline: wrap each line separately)
     text = text.replace(/\*([^\s*][\s\S]*?)\*/g, (_, content: string) =>
         content.split('\n').map((line: string) => `<i>${line}</i>`).join('\n'));
-    text = text.replace(/(?<![\\a-zA-Zа-яА-ЯёЁ])_([^\s_][\s\S]*?)_(?![a-zA-Zа-яА-ЯёЁ])/g, (_, content: string) =>
-        content.split('\n').map((line: string) => `<i>${line}</i>`).join('\n'));
+    text = italicizeUnderscores(text);
 
     // Strikethrough ~~text~~  (multiline: wrap each line separately)
     text = text.replace(/~~([^\s~][\s\S]*?)~~/g, (_, content: string) =>
